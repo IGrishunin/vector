@@ -1,0 +1,8 @@
+#SPDX-License-Identifier: MIT-0
+---
+# handlers file for vector
+- name: restart vector
+  become: true
+  ansible.builtin.systemd:
+    name: vector
+    state: restarted

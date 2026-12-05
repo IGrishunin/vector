@@ -1,0 +1,25 @@
+data_dir: "{{ vector_config.data_dir }}"
+
+sources:
+{% for name, config in vector_config.sources.items() %}
+  {{ name }}:
+    type: {{ config.type }}
+{% if config.include_units is defined %}
+    include_units:
+{% for unit in config.include_units %}
+      - {{ unit }}
+{% endfor %}
+{% endif %}
+{% endfor %}
+
+sinks:
+{% for name, config in vector_config.sinks.items() %}
+  {{ name }}:
+    type: {{ config.type }}
+    inputs: {{ config.inputs | to_json }}
+{% if config.type == 'file' %}
+    path: "{{ config.path }}"
+    encoding:
+      codec: "{{ config.encoding.codec }}"
+{% endif %}
+{% endfor %}

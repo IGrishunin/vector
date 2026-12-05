@@ -1,0 +1,20 @@
+#SPDX-License-Identifier: MIT-0
+---
+# defaults file for vector
+vector_user: "vector"
+vector_group: "vector"
+vector_dpkg_src: "https://github.com/vectordotdev/vector/releases/download/v0.62.0/vector_0.62.0-1_amd64.deb"
+
+vector_config:
+  data_dir: "{{ vector_data_dir }}"
+  sources:
+    journald:
+      type: "journald"
+      include_units: ["ssh", "cron"]
+  sinks:
+    file_out:
+      type: "file"
+      inputs: ["journald"]
+      path: "{{ vector_log_dir }}export.log"
+      encoding:
+        codec: "json"
