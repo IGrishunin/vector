@@ -17,7 +17,12 @@ All variables which can be overridden are stored in defaults/main.yml file as we
 | `vector_user` | "vector" | Пользователь - владелец каталогов вектора(конфиги, логи, данные) |
 | `vector_group` | "vector" | Группа - владелец каталогов вектора(конфиги, логи, данные) |
 | `vector_dpkg_src` | "https://github.com/vectordotdev/vector/releases/download/v0.62.0/vector_0.62.0-1_amd64.deb" | Ссылка на deb пакет вектора |
-| `vector_config` | ```vector_config:
+| `vector_config` | см. [`defaults/main.yml`](defaults/main.yml) | Полный конфиг Vector. |
+
+### Default `vector_config`
+
+```yaml
+vector_config:
   data_dir: "{{ vector_data_dir }}"
   sources:
     journald:
@@ -29,8 +34,8 @@ All variables which can be overridden are stored in defaults/main.yml file as we
       inputs: ["journald"]
       path: "{{ vector_log_dir }}export.log"
       encoding:
-        codec: "json"``` |  |
-
+        codec: "json"
+```
 
 Example Playbook
 ----------------
