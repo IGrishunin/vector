@@ -15,6 +15,6 @@ vector_config:
     file_out:
       type: "file"
       inputs: ["journald"]
-      path: "{{ vector_log_dir }}export.log"
+      path: "{{ vector_log_dir }}/export.log"
       encoding:
         codec: "json"
