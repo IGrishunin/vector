@@ -23,7 +23,7 @@
     - "{{ vector_config_dir }}"
     - "{{ vector_data_dir }}"
     - "{{ vector_log_dir }}"
-  
+
 - name: Deploy Vector configuration
   become: true
   ansible.builtin.template:
@@ -33,6 +33,8 @@
     group: "{{ vector_group }}"
     mode: '0644'
     validate: "vector validate %s"
+  vars:
+    vector_config_rendered: "{{ vector_config | to_json | from_json }}"
   notify: restart vector
 
 - name: Ensure Vector service is enabled
